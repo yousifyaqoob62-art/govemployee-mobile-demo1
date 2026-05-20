@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GovEmployee - Employee HR Services Demo</title>
+  <style>
+    :root{
+      --red:#ed3d58;
+      --red-dark:#e62f4f;
+      --bg:#eef2f6;
+      --card:#fff;
+      --line:#d9d9d9;
+      --text:#151515;
+      --muted:#595959;
+      --pink:#f49bab;
+      --blue:#2d7db7;
+      --green:#4b9c42;
+      --teal:#18bfb0;
+      --yellow:#f4b744;
+      --purple:#8e56c7;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;background:#dfe5ec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);}
+    .phone{width:100%;max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.18)}
+    .screen{display:none;min-height:100vh;padding-bottom:30px;background:var(--bg)}
+    .screen.active{display:block}
+    .status{height:42px;background:linear-gradient(135deg,var(--red),#ef3856);display:flex;align-items:flex-end;justify-content:space-between;padding:0 21px 7px;font-weight:800;font-size:16px;color:#000;letter-spacing:.2px}
+    .status .right{display:flex;gap:8px;align-items:center;font-weight:700}.battery{background:rgba(0,0,0,.22);border-radius:5px;padding:1px 5px;color:#9b1530}.bars{letter-spacing:-3px;font-size:18px}.appbar{height:58px;background:linear-gradient(135deg,var(--red),#ef3856);color:white;display:flex;align-items:center;justify-content:center;position:relative;font-weight:800;font-size:18px}.appbar .menu,.appbar .back,.appbar .bell{position:absolute;font-size:30px;line-height:1}.appbar .menu{left:12px;top:13px}.appbar .back{left:11px;top:10px;font-size:36px}.appbar .bell{right:15px;top:14px;font-size:25px}.heroMark{position:absolute;right:22px;bottom:0;opacity:.13;font-size:42px}.content{padding:22px 16px}.welcome{background:#fff;border-radius:18px;margin:0 0 16px;padding:18px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 4px rgba(0,0,0,.12);border-bottom:7px solid var(--red)}.avatar{font-size:28px}.welcome .w1{font-size:20px}.welcome .w2{font-size:14px;letter-spacing:.3px}.chev{margin-left:auto;color:#b7b7b7;font-size:38px;font-weight:200}.cardGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tile{height:125px;background:#fff;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.08);border-bottom:5px solid var(--green);cursor:pointer;text-align:center;padding:10px}.tile .hamb{position:absolute;right:13px;top:9px;color:#cfcfcf;font-size:23px}.tile .ico{font-size:28px;margin-bottom:12px}.tile .label{font-size:15.5px;line-height:1.18;color:#343434}.tile.red{border-bottom-color:var(--red)}.tile.blue{border-bottom-color:var(--blue)}.tile.teal{border-bottom-color:var(--teal)}.tile.yellow{border-bottom-color:var(--yellow)}.tile.purple{border-bottom-color:var(--purple)}.tile.activeTile{outline:3px solid var(--red)}.wideTile{grid-column:1/3;height:80px}.tabs{height:54px;background:#fff;display:flex;border-bottom:1px solid #ececec}.tab{width:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:1px;color:#ef8393;position:relative;cursor:pointer}.tab.active{color:var(--red)}.tab.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red)}.listWrap{padding:16px}.serviceSection{background:#fff;border-radius:8px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.13);overflow:hidden}.sectionHead{font-weight:700;padding:13px 14px;border-bottom:1px solid #e0e0e0;background:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center}.sectionHead .secArrow{margin-left:auto;color:#999;font-size:20px}.sectionItems{display:none}.serviceSection.open .sectionItems{display:block}.serviceSection.open .sectionHead .secArrow{transform:rotate(90deg)}.serviceItem{display:flex;align-items:center;padding:17px 14px;border-bottom:1px solid #eee;font-size:14px;cursor:pointer;background:#fff}.serviceItem:last-child{border-bottom:0}.serviceItem span{margin-left:auto;color:#9a9a9a;font-size:24px}.formCard{margin:16px;background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.14);overflow:hidden}.formTitle{font-size:18px;padding:14px 16px;border-bottom:1px solid #d5d5d5;background:#fff}.field{padding:12px 16px;border-bottom:1px solid #e1e1e1;min-height:62px;background:#fff}.field label{display:block;font-weight:800;color:#3b3b3b;margin-bottom:10px;font-size:14px}.value,.inputLike{font-size:16px;line-height:1.35}.selectLine{display:flex;justify-content:space-between;align-items:center}.down{color:#777;font-size:20px}.inputLike{border:1px solid #dedede;border-radius:4px;padding:9px;background:#fff;color:#333;min-height:38px}.realInput,.realSelect{width:100%;border:1px solid #dedede;border-radius:4px;padding:9px;background:#fff;color:#222;min-height:38px;font-size:15px;font-family:inherit}.realInput[type=date]{appearance:auto;-webkit-appearance:auto}.placeholder{color:#777}.row2,.row3{display:grid;gap:10px}.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}.btnBox{padding:20px;text-align:center}.btn{background:var(--pink);border:0;color:white;font-weight:800;border-radius:14px;font-size:16px;padding:13px 24px;cursor:pointer}.dropdown{position:absolute;left:32px;right:32px;top:185px;background:#fff;z-index:10;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.25);display:none;overflow:hidden}.dropdown.show{display:block}.dropItem{padding:20px 18px;font-size:18px;border-bottom:1px solid #eee;cursor:pointer}.dropItem:first-child{background:#e6e6e6}.modal{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.show{display:flex}.modalCard{width:100%;max-width:360px;background:white;border-radius:15px;text-align:center;padding:22px;box-shadow:0 10px 35px rgba(0,0,0,.28)}.modalCard h3{margin:5px 0 10px}.modalCard p{color:#555;line-height:1.5}.miniBtn{margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700}.statusCard{margin:16px;background:#fff;border-radius:9px;box-shadow:0 2px 5px rgba(0,0,0,.16);overflow:hidden}.statusHead{padding:15px 16px;font-size:16px;display:flex;align-items:center;cursor:pointer}.statusHead .arrow{margin-left:auto;font-size:22px;color:#666}.statusBody{display:none;padding:0 16px 18px}.statusBody.open{display:block}.infoBlock{margin:13px 0}.infoBlock b{display:block;color:#555;margin-bottom:7px}.linkBlue{color:#2b7de9;margin:10px 0;font-size:16px}.splitNote{font-size:12px;color:#777;padding:6px 16px 0}.hidden{display:none}.small{font-size:13px;color:#555}.calcBox{background:#fafafa;border-top:1px solid #eee;padding:14px 16px}.calcBox .result{font-size:14px;margin:8px 0}.calcBox b{color:#444}.rtl{direction:rtl}.highlight{animation:pulse 1.3s ease-in-out infinite alternate}@keyframes pulse{from{box-shadow:0 0 0 rgba(237,61,88,0)}to{box-shadow:0 0 0 4px rgba(237,61,88,.16)}}
+  </style>
+</head>
+<body>
+<div class="phone">
+  <section id="home" class="screen active">
+    <div class="status"><div>5:03</div><div class="right"><span class="bars">▂▅▇</span><span>5G</span><span class="battery">26</span></div></div>
+    <div class="appbar"><span class="menu">≡</span>GovEmployee<span class="bell">♧</span><span class="heroMark">👥</span></div>
+    <div class="content">
+      <div class="welcome"><div class="avatar">👤</div><div><div class="w1">Welcome</div><div class="w2">YUSUF YAQOOB YUSUF BUCHEERI</div></div><div class="chev">›</div></div>
+      <div class="cardGrid">
+        <div class="tile"><div class="hamb">≡</div><div class="ico" style="color:var(--green)">⏰</div><div class="label">Permissions</div></div>
+        <div class="tile red"><div class="hamb">≡</div><div class="ico" style="color:var(--red)">◷</div><div class="label">Time Attendance</div></div>
+        <div class="tile red"><div class="hamb">≡</div><div class="ico" style="color:var(--red)">💬</div><div class="label">Administrative<br>Complaint</div></div>
+        <div class="tile blue"><div class="hamb">≡</div><div class="ico" style="color:var(--blue)">💼</div><div class="label">Jobs</div></div>
+        <div class="tile teal"><div class="hamb">≡</div><div class="ico" style="color:var(--teal)">📜</div><div class="label">Salary Slip</div></div>
+        <div class="tile yellow" onclick="openSalaryCert()"><div class="hamb">≡</div><div class="ico" style="color:var(--yellow)">📁</div><div class="label">Salary & Service<br>Certificates</div></div>
+        <div class="tile purple activeTile" onclick="showScreen('services')"><div class="hamb">≡</div><div class="ico" style="color:var(--purple)">👥</div><div class="label"><b>Employee HR<br>Services</b></div></div>
+        <div class="tile"><div class="hamb">≡</div><div class="ico" style="color:var(--green)">🖊</div><div class="label">Update Contact Details</div></div>
+        <div class="tile wideTile teal"><div class="hamb">≡</div><div class="label">Leave Information</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="screen">
+    <div class="status"><div>5:03</div><div class="right"><span class="bars">▂▅▇</span><span>5G</span><span class="battery">25</span></div></div>
+    <div class="appbar"><span class="back" onclick="showScreen('home')">‹</span>Employee HR Services<span class="bell">♧</span><span class="heroMark">👥</span></div>
+    <div class="listWrap">
+      <div class="serviceSection"><div class="sectionHead" onclick="toggleSection(this)">Promotion Request <span class="secArrow">›</span></div><div class="sectionItems"><div class="serviceItem" onclick="openPromotion()">Apply for Promotion <span>›</span></div></div></div>
+      <div class="serviceSection"><div class="sectionHead" onclick="toggleSection(this)">Retirement Request <span class="secArrow">›</span></div><div class="sectionItems"><div class="serviceItem" onclick="openRetireCalc()">Apply for Retirement Calculation <span>›</span></div><div class="serviceItem" onclick="openRetireProcess()">Apply for Retirement Process <span>›</span></div></div></div>
+      <div class="serviceSection"><div class="sectionHead" onclick="toggleSection(this)">Acting Request <span class="secArrow">›</span></div><div class="sectionItems"><div class="serviceItem" onclick="openActing('CSB Acting-Instead of Emp')">CSB Acting-Instead of Emp <span>›</span></div><div class="serviceItem" onclick="openActing('CSB Acting-On Vacant Pos')">CSB Acting-On Vacant Pos <span>›</span></div></div></div>
+      <div class="serviceSection"><div class="sectionHead" onclick="toggleSection(this)">Allowances Request <span class="secArrow">›</span></div><div class="sectionItems"><div class="serviceItem">Apply for Car Allowance <span>›</span></div><div class="serviceItem">Apply for Communication Allowance <span>›</span></div><div class="serviceItem">Apply for Housing Allowance <span>›</span></div><div class="serviceItem">Apply for Uniform Allowance <span>›</span></div><div class="serviceItem">Apply for Transfer to Shift / Extended Hours <span>›</span></div><div class="serviceItem">Apply for Nature of Work Allowance <span>›</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="request" class="screen">
+    <div class="status"><div>5:04</div><div class="right"><span class="bars">▂▅▇</span><span>5G</span><span class="battery">25</span></div></div>
+    <div class="appbar"><span class="back" onclick="showScreen('services')">‹</span><span id="reqTitle">Promotion Request</span><span class="bell">♧</span><span class="heroMark">👥</span></div>
+    <div class="tabs"><div class="tab active" onclick="switchReqTab('new')">New Request</div><div class="tab" onclick="switchReqTab('status')">Status Enquiry</div></div>
+    <div id="newPanel"><div class="formCard"><div class="formTitle">Request Details</div><div id="formFields"></div><div class="btnBox"><button class="btn" onclick="submitCurrent()">Submit</button></div></div></div>
+    <div id="statusPanel" class="hidden"><div id="statusList"></div></div>
+  </section>
+
+  <div id="drop" class="dropdown"></div>
+  <div id="modal" class="modal"><div class="modalCard"><h3>Request Submitted</h3><p id="modalText">Your request has been submitted successfully and will appear in the manager Work List.</p><button class="miniBtn" onclick="closeModal()">OK</button></div></div>
+</div>
+<script>
+const emp={no:'940610035',name:'Yusuf Yaqoob Yusuf Bucheeri',title:'Head, Human Resources',grade:'G10 Step 2'};
+let current='promotion', currentActing='CSB Acting-Instead of Emp', requests={
+ promotion:{label:'Promotion Request',date:'2026-05-18',status:'Approved'},
+ retirementCalc:{label:'Retirement Calculation',date:'2026-05-18',status:'Approved'},
+ retirementProcess:{label:'Retirement Process',date:'2026-05-18',status:'Approved'},
+ acting:{label:'CSB Acting-Instead of Emp',date:'2026-05-18',status:'Approved'}
+};
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('drop').classList.remove('show');window.scrollTo(0,0)}
+function toggleSection(head){head.parentElement.classList.toggle('open')}
+function field(label,value,extra=''){return `<div class="field"><label>${label}</label><div class="value ${extra}">${value}</div></div>`}
+function selectField(label,value,onclick=''){return `<div class="field" ${onclick?`onclick="${onclick}"`:''}><label>${label}</label><div class="value selectLine"><span>${value}</span><span class="down">⌄</span></div></div>`}
+function inputField(label,value=''){return `<div class="field"><label>${label}</label><div class="inputLike">${value}</div></div>`}
+function textInputField(label,placeholder='',value=''){return `<div class="field"><label>${label}</label><input class="realInput" type="text" placeholder="${placeholder}" value="${value}" /></div>`}
+function dateField(label,value=''){return `<div class="field"><label>${label}</label><input class="realInput" type="date" value="${value}" /></div>`}
+function nativeSelect(label,options,selected=''){let opts=options.map(o=>`<option value="${o}" ${o===selected?'selected':''}>${o}</option>`).join('');return `<div class="field"><label>${label}</label><select class="realSelect">${opts}</select></div>`}
+function nativeSelectOnChange(label,options,selected='',onchange=''){let opts=options.map(o=>`<option value="${o}" ${o===selected?'selected':''}>${o}</option>`).join('');return `<div class="field"><label>${label}</label><select class="realSelect" ${onchange?`onchange="${onchange}"`:''}>${opts}</select></div>`}
+function baseInfo(){return field('Personal Number',emp.no)+field('Applicant Name',emp.name)+field('Current Job Title',emp.title)+field('Current Grade',emp.grade)}
+function openRequest(title,type){current=type;document.getElementById('reqTitle').textContent=title;switchReqTab('new');renderForm();showScreen('request')}
+function openPromotion(){openRequest('Promotion Request','promotion')}
+function openRetireCalc(){openRequest('Retirement Request','retirementCalc')}
+function openRetireProcess(){openRequest('Retirement Request','retirementProcess')}
+function openActing(name){currentActing=name;requests.acting.label=name;openRequest('Acting Request','acting')}
+function openSalaryCert(){document.getElementById('modalText').textContent='Salary & Service Certificates sample is part of the existing app. The new Employee HR Services tile opens the new interactive flow.';document.getElementById('modal').classList.add('show')}
+function renderForm(){let html='';
+ const terminationOptions=['Select Termination Type','Normal Retirement','Early Retirement','Resignation','End of Contract','Medical Retirement'];
+ const retirementTypeOptions=['Select Retirement Type','Normal Retirement','Early Retirement','Medical Retirement'];
+ if(current==='promotion'){
+  html+=selectField('Type of Service *','Promotion Request','serviceDrop()')
+   +baseInfo()
+   +nativeSelect('Requested Position',['','Chief, Human Resources','Director, Human Resources'],'')
+   +nativeSelect('Requested Grade',['E1 Step 1'],'E1 Step 1');
+ } else if(current==='acting'){
+  html+=selectField('Type of Service *','Acting Request','serviceDrop()')
+   +nativeSelectOnChange('Acting Request *',['CSB Acting-Instead of Emp','CSB Acting-On Vacant Pos'],currentActing,'chooseActingReqSelect(this.value)')
+   +baseInfo()
+   +nativeSelectOnChange('Acting Type',['Part Acting','Full Acting'],'Part Acting','')
+   +dateField('Acting Start Date','2026-06-01')
+   +dateField('Acting End Date','2026-06-30')
+   +textInputField('Acting Instead of','Search Personal Number')
+   +textInputField('Acting Position','')
+   +textInputField('Acting Level','')
+   +textInputField('Car Rate','')
+   +textInputField('Communication Rate','');
+ } else if(current==='retirementCalc'){
+  html+=selectField('Type of Service *','Retirement Calculation','serviceDrop()')
+   +baseInfo()
+   +`<div class="field"><label>End of Service Date</label><input id="eosDate" class="realInput" type="date" onchange="calcRetirement()" oninput="calcRetirement()" /></div>`
+   +nativeSelectOnChange('Termination Type',terminationOptions,'Select Termination Type','')
+   +`<div class="field"><label>Date of Birth</label><input id="birthDate" class="realInput" type="date" value="1994-06-13" onchange="calcRetirement()" oninput="calcRetirement()" /></div>`
+   +`<div class="field"><label>Date of Appointment</label><input id="appointDate" class="realInput" type="date" value="2012-11-12" onchange="calcRetirement()" oninput="calcRetirement()" /></div>`
+   +nativeSelectOnChange('Purchase Years',['','1 Year','2 Years','3 Years','4 Years','5 Years'],'','calcRetirement()')
+   +`<div class="field"><label>Previous Service Sector</label><div class="value"><label style="font-weight:400;margin-bottom:8px"><input type="radio" name="sector" /> Public Sector</label><label style="font-weight:400"><input type="radio" name="sector" /> Private Sector</label></div></div>`
+   +`<div class="field"><label>Previous Service Duration</label><div class="row3"><input id="prevY" class="realInput" type="number" min="0" placeholder="Years" value="0" oninput="calcRetirement()"><input id="prevM" class="realInput" type="number" min="0" placeholder="Months" value="0" oninput="calcRetirement()"><input id="prevD" class="realInput" type="number" min="0" placeholder="Days" value="0" oninput="calcRetirement()"></div></div>`
+   +`<div class="calcBox"><b>Calculated Service Details</b><div class="result">Actual Service Duration: <span id="actualService">—</span></div><div class="result">Age at End of Service: <span id="ageAtEnd">—</span></div><div class="result">Total Service Duration: <span id="totalService">—</span></div></div>`;
+ } else if(current==='retirementProcess'){
+  html+=selectField('Type of Service *','Retirement Process','serviceDrop()')
+   +baseInfo()
+   +nativeSelect('Termination Type',terminationOptions,'Select Termination Type')
+   +nativeSelect('Retirement Type',retirementTypeOptions,'Select Retirement Type')
+   +dateField('Retirement Date','');
+ }
+ document.getElementById('formFields').innerHTML=html;
+ renderStatus();
+ if(current==='retirementCalc') setTimeout(calcRetirement,0);
+}
+function switchReqTab(tab){document.querySelectorAll('#request .tab').forEach(t=>t.classList.remove('active')); if(tab==='new'){document.querySelectorAll('#request .tab')[0].classList.add('active');document.getElementById('newPanel').classList.remove('hidden');document.getElementById('statusPanel').classList.add('hidden')}else{document.querySelectorAll('#request .tab')[1].classList.add('active');document.getElementById('newPanel').classList.add('hidden');document.getElementById('statusPanel').classList.remove('hidden');renderStatus()}}
+function renderStatus(){let r=requests[current]||requests.promotion; let body='';
+ body+=`<div class="statusCard"><div class="statusHead" onclick="toggleStatus(this)">${r.label} - ${r.date}<span class="arrow">⌄</span></div><div class="statusBody"><div class="infoBlock"><b>Request ID</b>5940J001805</div><div class="infoBlock"><b>Request Date</b>${r.date}</div><div class="infoBlock"><b>Service Type</b>${r.label}</div>`;
+ if(current==='acting') body+=`<div class="infoBlock"><b>Acting Type</b>Part Acting</div><div class="infoBlock"><b>Acting Start Date</b>2026-06-01</div><div class="infoBlock"><b>Acting End Date</b>2026-06-30</div>`;
+ if(current==='promotion') body+=`<div class="infoBlock"><b>Requested Position</b>Chief, Human Resources</div><div class="infoBlock"><b>Requested Grade</b>E1 Step 1</div>`;
+ body+=`<div class="infoBlock"><b>Request status</b>${r.status}</div></div></div>`;
+ document.getElementById('statusList').innerHTML=body;
+}
+function toggleStatus(el){let b=el.nextElementSibling;b.classList.toggle('open');el.querySelector('.arrow').textContent=b.classList.contains('open')?'⌃':'⌄'}
+function submitCurrent(){document.getElementById('modalText').textContent='Your '+(requests[current]?.label||'request')+' has been submitted successfully and will appear in the manager Work List on the desktop system.';document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+
+function chooseActingReqSelect(v){currentActing=v;requests.acting.label=v;renderStatus()}
+function ymdDiff(start,end){
+ const s=new Date(start+'T00:00:00'), e=new Date(end+'T00:00:00');
+ if(!start||!end||isNaN(s)||isNaN(e)||e<s) return null;
+ let y=e.getFullYear()-s.getFullYear(), m=e.getMonth()-s.getMonth(), d=e.getDate()-s.getDate();
+ if(d<0){m--; d+=new Date(e.getFullYear(), e.getMonth(), 0).getDate();}
+ if(m<0){y--; m+=12;}
+ return {y,m,d};
+}
+function daysFromYMD(y,m,d){return (Number(y)||0)*365+(Number(m)||0)*30+(Number(d)||0)}
+function ymdFromDays(total){let y=Math.floor(total/365); total%=365; let m=Math.floor(total/30); let d=total%30; return {y,m,d}}
+function fmtYMD(o){if(!o) return '—'; return `${o.y} Years, ${o.m} Months, ${o.d} Days`}
+function calcRetirement(){
+ const eos=document.getElementById('eosDate')?.value;
+ const app=document.getElementById('appointDate')?.value;
+ const dob=document.getElementById('birthDate')?.value;
+ const actual=ymdDiff(app,eos), age=ymdDiff(dob,eos);
+ const purchaseTxt=[...document.querySelectorAll('.field')].find(f=>f.querySelector('label')?.textContent==='Purchase Years')?.querySelector('select')?.value || '';
+ const purchaseY=parseInt(purchaseTxt,10)||0;
+ const prevY=Number(document.getElementById('prevY')?.value||0), prevM=Number(document.getElementById('prevM')?.value||0), prevD=Number(document.getElementById('prevD')?.value||0);
+ const actualEl=document.getElementById('actualService'), ageEl=document.getElementById('ageAtEnd'), totalEl=document.getElementById('totalService');
+ if(actualEl) actualEl.textContent=fmtYMD(actual);
+ if(ageEl) ageEl.textContent=fmtYMD(age);
+ if(totalEl){
+   if(!actual) totalEl.textContent='—';
+   else totalEl.textContent=fmtYMD(ymdFromDays(daysFromYMD(actual.y,actual.m,actual.d)+daysFromYMD(purchaseY,0,0)+daysFromYMD(prevY,prevM,prevD)));
+ }
+}
+
+function showDrop(items,cb){let d=document.getElementById('drop');d.innerHTML=items.map(x=>`<div class="dropItem" onclick="${cb}('${x.replace(/'/g,"\\'")}')">${x}</div>`).join('');d.classList.add('show')}
+function serviceDrop(){showDrop(['Promotion Request','Retirement Calculation','Retirement Process','Acting Request'], 'chooseService')}
+function chooseService(v){document.getElementById('drop').classList.remove('show'); if(v==='Promotion Request') openPromotion(); else if(v==='Retirement Calculation') openRetireCalc(); else if(v==='Retirement Process') openRetireProcess(); else openActing(currentActing)}
+function positionDrop(){showDrop(['Chief, Human Resources','Director, Human Resources'], 'choosePosition')}
+function choosePosition(v){document.getElementById('drop').classList.remove('show');document.querySelectorAll('.field').forEach(f=>{if(f.innerText.includes('Requested Position')) f.querySelector('.value span').textContent=v})}
+function gradeDrop(){showDrop(['E1 Step 1'], 'chooseGrade')}
+function chooseGrade(v){document.getElementById('drop').classList.remove('show')}
+function actingRequestDrop(){showDrop(['CSB Acting-Instead of Emp','CSB Acting-On Vacant Pos'], 'chooseActingReq')}
+function chooseActingReq(v){document.getElementById('drop').classList.remove('show');currentActing=v;requests.acting.label=v;renderForm()}
+function actingTypeDrop(){showDrop(['Part Acting','Full Acting'], 'chooseActingType')}
+function chooseActingType(v){document.getElementById('drop').classList.remove('show');document.querySelectorAll('.field').forEach(f=>{if(f.innerText.includes('Acting Type')) f.querySelector('.value span').textContent=v})}
+</script>
+</body>
+</html>
